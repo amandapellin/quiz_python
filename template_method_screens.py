@@ -1,12 +1,20 @@
+# ══════════════════════════════════════════════════════════════════════════
+# PADRÃO: Template Method (Comportamental) — aplicação no frontend STREAMLIT
+#   DEFINIDO aqui:  Screen.render() fixa a estrutura de uma tela
+#                   (header → body → controls)
+#   USADO em:       ConfigScreen / QuestionScreen / ResultScreen implementam
+#                   os passos abstratos
+#   (2ª aplicação do mesmo padrão está em template_method_runner.py)
+# ══════════════════════════════════════════════════════════════════════════
 import random
 from abc import ABC, abstractmethod
 
 import streamlit as st
 
+from facade import Quiz
+from builder import QuizSession
 from models import Category, Difficulty
-from quiz import Quiz
-from quiz_builder import QuizSession
-from selection_strategies import (
+from strategy import (
     DifficultyProgressionSelection,
     RandomSelection,
     SequentialSelection,

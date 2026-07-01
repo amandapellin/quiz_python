@@ -1,9 +1,16 @@
+# ══════════════════════════════════════════════════════════════════════════
+# PADRÃO: Template Method (Comportamental) — aplicação no modo TERMINAL
+#   DEFINIDO aqui:  QuizRunner.run() fixa o esqueleto da partida
+#                   (intro → config → laço de questões → resultado)
+#   USADO em:       TerminalQuizRunner implementa os passos abstratos (print/input)
+#   (2ª aplicação do mesmo padrão está em template_method_screens.py)
+# ══════════════════════════════════════════════════════════════════════════
 import random
 from abc import ABC, abstractmethod
 
+from facade import Quiz
 from models import Category, Difficulty, Option, Question
-from quiz import Quiz
-from selection_strategies import (
+from strategy import (
     DifficultyProgressionSelection,
     RandomSelection,
     SelectionStrategy,

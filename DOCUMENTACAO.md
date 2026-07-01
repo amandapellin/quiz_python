@@ -22,17 +22,17 @@ consumido por dois modos de jogo — **terminal** e **interface gráfica (Stream
 compartilham toda a lógica de negócio e diferem apenas na entrada/saída.
 
 ```
-data/quiz.json          → fonte de dados (as questões)
-models.py               → tipos de domínio (Question, Option) + enums (Category, Difficulty)
-factories.py            → Factory Method: cria Question a partir dos dados
-question_repository.py  → carrega e filtra as questões
-selection_strategies.py → Strategy: define a ORDEM das questões
-quiz_builder.py         → Builder: monta a sessão (filtro + ordem + quantidade)
-quiz.py                 → Facade: porta única do subsistema
-runners.py              → Template Method: modo de jogo em terminal
-screens.py              → Template Method: telas do frontend Streamlit
-app.py                  → entrada da interface Streamlit
-main.py                 → lançador: menu que escolhe o modo (terminal ou gráfico)
+data/quiz.json               → fonte de dados (as questões)
+models.py                    → tipos de domínio (Question, Option) + enums (Category, Difficulty)
+factory_method.py            → Factory Method: cria Question a partir dos dados
+repository.py                → carrega e filtra as questões
+strategy.py                  → Strategy: define a ORDEM das questões
+builder.py                   → Builder: monta a sessão (filtro + ordem + quantidade)
+facade.py                    → Facade: porta única do subsistema
+template_method_runner.py    → Template Method: modo de jogo em terminal
+template_method_screens.py   → Template Method: telas do frontend Streamlit
+app.py                       → entrada da interface Streamlit
+main.py                      → lançador: menu que escolhe o modo (terminal ou gráfico)
 ```
 
 **Fluxo comum aos dois modos:**
@@ -52,11 +52,11 @@ cliente (app.py ou main.py)
 
 | Padrão | Categoria | Arquivo |
 |--------|-----------|---------|
-| **Factory Method** | Criacional | `factories.py` |
-| **Builder** | Criacional | `quiz_builder.py` |
-| **Strategy** | Comportamental | `selection_strategies.py` |
-| **Template Method** | Comportamental | `runners.py`, `screens.py` |
-| **Facade** | Estrutural | `quiz.py` |
+| **Factory Method** | Criacional | `factory_method.py` |
+| **Builder** | Criacional | `builder.py` |
+| **Strategy** | Comportamental | `strategy.py` |
+| **Template Method** | Comportamental | `template_method_runner.py`, `template_method_screens.py` |
+| **Facade** | Estrutural | `facade.py` |
 
 As três categorias do GoF (criacional, estrutural e comportamental) estão cobertas.
 
@@ -67,7 +67,7 @@ As três categorias do GoF (criacional, estrutural e comportamental) estão cobe
 Cada padrão foi escolhido para resolver um **problema concreto do projeto**, não como
 enfeite.
 
-### 2.1 Factory Method (criacional) — `factories.py`
+### 2.1 Factory Method (criacional) — `factory_method.py`
 
 **Problema:** converter os dicionários crus do `quiz.json` em objetos `Question`/`Option`
 é uma lógica que não deve ficar espalhada por quem *usa* as questões — e a fonte de dados
@@ -86,7 +86,7 @@ pode mudar.
 **Por que não Abstract Factory:** só se justificaria com *famílias* de produtos
 relacionados (ex.: questão + validador + formatador por fonte), que não existem aqui.
 
-### 2.2 Strategy (comportamental) — `selection_strategies.py`
+### 2.2 Strategy (comportamental) — `strategy.py`
 
 **Problema:** a **ordem** das questões varia — aleatória, sequencial ou progressiva por
 dificuldade.
@@ -98,7 +98,7 @@ dificuldade.
 - Centralizou a ordenação, eliminando duplicação que antes existia entre o repositório e a
   interface.
 
-### 2.3 Builder (criacional) — `quiz_builder.py`
+### 2.3 Builder (criacional) — `builder.py`
 
 **Problema:** montar uma sessão envolve **vários parâmetros opcionais** (dificuldade,
 categoria, ordem, quantidade) escolhidos em momentos diferentes.
@@ -110,7 +110,7 @@ categoria, ordem, quantidade) escolhidos em momentos diferentes.
 - O `build()` orquestra filtro (repositório) + ordem (Strategy) + corte (limite) e devolve
   uma `QuizSession` pronta e consistente.
 
-### 2.4 Facade (estrutural) — `quiz.py`
+### 2.4 Facade (estrutural) — `facade.py`
 
 **Problema:** sem uma fachada, cada cliente (Streamlit e terminal) precisaria conhecer e
 repetir a sequência de montagem entre fábrica, repositório, builder e estratégias —
@@ -122,16 +122,16 @@ gerando acoplamento e duplicação.
 - É o ponto onde os outros padrões se encontram (usa Factory, Builder e Strategy por
   dentro), o que reduz acoplamento e evita duplicar a montagem entre os dois modos.
 
-### 2.5 Template Method (comportamental) — `runners.py` e `screens.py`
+### 2.5 Template Method (comportamental) — `template_method_runner.py` e `template_method_screens.py`
 
 **Problema:** o fluxo de uma partida é o mesmo, mas a entrada/saída muda conforme o modo; e
 o frontend tem telas com estrutura comum, porém conteúdo diferente.
 
 **Justificativa (duas aplicações, cada uma adequada ao seu modelo de execução):**
-- **Modo de jogo (`runners.py`)**: `QuizRunner.run()` fixa o fluxo da partida (configurar →
+- **Modo de jogo (`template_method_runner.py`)**: `QuizRunner.run()` fixa o fluxo da partida (configurar →
   apresentar → ler → feedback → resultado); `TerminalQuizRunner` implementa os passos de
   I/O. Esqueleto sequencial e bloqueante — adequado ao terminal.
-- **Estrutura do frontend (`screens.py`)**: `Screen.render()` fixa a estrutura de uma tela
+- **Estrutura do frontend (`template_method_screens.py`)**: `Screen.render()` fixa a estrutura de uma tela
   (`header → body → controls`); cada fase (`ConfigScreen`, `QuestionScreen`, `ResultScreen`)
   implementa os passos. Como renderizar uma tela não é bloqueante, encaixa no modelo de
   re-execução do Streamlit, ao contrário de um laço único.
@@ -175,7 +175,7 @@ Estruturas de dados puras e enumerações.
   `difficulty: Difficulty`, `question`, `options: list[Option]`, `explanation`, `hint`,
   `source`. Categoria e dificuldade são enums (a conversão é feita pela fábrica).
 
-### `factories.py` — Factory Method
+### `factory_method.py` — Factory Method
 
 - **`class QuestionFactory(ABC)`** — criador abstrato.
   - **`load(source: str) -> list[Question]`** *(abstrato)* — contrato agnóstico de formato:
@@ -189,19 +189,17 @@ Estruturas de dados puras e enumerações.
     (valor inválido falha aqui).
   - **`_build_option(raw: _OptionData) -> Option`** *(privado)* — monta uma `Option`.
 
-### `question_repository.py` — Repositório
+### `repository.py` — Repositório
 
 - **`class QuestionRepository`**
   - **`__init__(source, factory: QuestionFactory)`** — recebe a fonte e a fábrica (tipo
     abstrato, por injeção de dependência) e delega o carregamento a `factory.load(source)`.
     O repositório **não conhece o formato** dos dados.
-  - **`get_all() -> list[Question]`** — retorna uma **cópia** da lista interna (protege o
-    estado).
   - **`filter(difficulty: Difficulty | None, category: Category | None) -> list[Question]`**
     — devolve as questões que batem com os filtros (compara enum com enum). Usa
     `is not None` para não confundir um valor `0` com "sem filtro".
 
-### `selection_strategies.py` — Strategy
+### `strategy.py` — Strategy
 
 - **`class SelectionStrategy(ABC)`** — interface com **`select(questions) -> list`**
   *(abstrato)*.
@@ -209,7 +207,7 @@ Estruturas de dados puras e enumerações.
 - **`class SequentialSelection`** — ordena por `id`.
 - **`class DifficultyProgressionSelection`** — ordena por `(difficulty, id)`.
 
-### `quiz_builder.py` — Builder
+### `builder.py` — Builder
 
 - **`@dataclass class QuizSession`** — produto do Builder.
   - **`questions: list[Question]`** — questões já filtradas, ordenadas e limitadas.
@@ -222,7 +220,7 @@ Estruturas de dados puras e enumerações.
   - **`build() -> QuizSession`** — filtra no repositório, aplica a estratégia, corta pelo
     limite e devolve a `QuizSession`.
 
-### `quiz.py` — Facade
+### `facade.py` — Facade
 
 - **`class Quiz`**
   - **`__init__(path=DATA_PATH)`** — cria o `QuestionRepository` com a `JsonQuestionFactory`
@@ -232,7 +230,7 @@ Estruturas de dados puras e enumerações.
   - **`iniciar(difficulty, category, strategy, limit) -> QuizSession`** — monta a sessão
     encadeando o `QuizBuilder` internamente.
 
-### `runners.py` — Template Method (modo terminal)
+### `template_method_runner.py` — Template Method (modo terminal)
 
 - **`class QuizRunner(ABC)`** — define o esqueleto da partida.
   - **`__init__(quiz: Quiz)`** — guarda a fachada.
@@ -256,7 +254,7 @@ Estruturas de dados puras e enumerações.
   - **`_choose_from(title, options)` / `_choose_limit(difficulty, category)`** *(privados)* —
     auxiliares de menu e de quantidade (este usa `quiz.contar`).
 
-### `screens.py` — Template Method (frontend Streamlit)
+### `template_method_screens.py` — Template Method (frontend Streamlit)
 
 - **Mapas de rótulo → enum/estratégia:** `DIFFICULTY_OPTIONS`, `CATEGORY_OPTIONS`,
   `STRATEGY_OPTIONS` (evitam valores mágicos na UI).

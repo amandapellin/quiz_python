@@ -1,7 +1,7 @@
 import streamlit as st
 
-from quiz import Quiz
-from screens import ConfigScreen, QuestionScreen, ResultScreen
+from facade import Quiz
+from template_method_screens import ConfigScreen, QuestionScreen, ResultScreen
 
 
 @st.cache_resource

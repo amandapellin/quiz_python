@@ -1,3 +1,10 @@
+# ══════════════════════════════════════════════════════════════════════════
+# PADRÃO: Factory Method (Criacional)
+#   DEFINIDO aqui:  QuestionFactory (criador abstrato)
+#                   JsonQuestionFactory (criador concreto: lê o quiz.json)
+#   USADO em:       facade.py     → Quiz.__init__ injeta JsonQuestionFactory()
+#                   repository.py → QuestionRepository chama factory.load(source)
+# ══════════════════════════════════════════════════════════════════════════
 import json
 from abc import ABC, abstractmethod
 from typing import TypedDict
