@@ -1,3 +1,11 @@
+# ══════════════════════════════════════════════════════════════════════════
+# PADRÃO: Strategy (Comportamental)
+#   DEFINIDO aqui:  SelectionStrategy (abstrata) + 3 estratégias concretas
+#                   (Random / Sequential / DifficultyProgression)
+#   USADO em:       builder.py → QuizBuilder.build() chama self._strategy.select()
+#                   escolhida na UI (template_method_screens.py) e no terminal
+#                   (template_method_runner.py)
+# ══════════════════════════════════════════════════════════════════════════
 import random
 from abc import ABC, abstractmethod
 

@@ -1,8 +1,8 @@
 import subprocess
 import sys
 
-from quiz import Quiz
-from runners import TerminalQuizRunner
+from facade import Quiz
+from template_method_runner import TerminalQuizRunner
 
 
 def main() -> None:
