@@ -1,0 +1,1268 @@
+{
+  "quiz": {
+    "title": "Padrões de Projeto — Nível Fácil",
+    "source_base_url": "https://refactoring.guru/pt-br/design-patterns",
+    "questions": [
+      {
+        "id": 1,
+        "category": "creational",
+        "pattern_name": "Singleton",
+        "difficulty": 1,
+        "question": "Qual padrão garante que uma classe tenha apenas uma instância e fornece um ponto global de acesso a ela?",
+        "options": [
+          {
+            "text": "Factory Method",
+            "is_correct": false
+          },
+          {
+            "text": "Prototype",
+            "is_correct": false
+          },
+          {
+            "text": "Singleton",
+            "is_correct": true
+          },
+          {
+            "text": "Builder",
+            "is_correct": false
+          }
+        ],
+        "explanation": "O Singleton restringe a instanciação a um único objeto, expondo um método estático que sempre retorna a mesma instância.",
+        "hint": "Pense em um objeto de configuração global que não pode ser duplicado.",
+        "source": "https://refactoring.guru/pt-br/design-patterns/singleton"
+      },
+      {
+        "id": 2,
+        "category": "creational",
+        "pattern_name": "Factory Method",
+        "difficulty": 1,
+        "question": "Qual padrão define uma interface para criar um objeto, mas deixa as subclasses decidirem qual classe instanciar?",
+        "options": [
+          {
+            "text": "Abstract Factory",
+            "is_correct": false
+          },
+          {
+            "text": "Factory Method",
+            "is_correct": true
+          },
+          {
+            "text": "Builder",
+            "is_correct": false
+          },
+          {
+            "text": "Prototype",
+            "is_correct": false
+          }
+        ],
+        "explanation": "O Factory Method delega a decisão de instanciação para subclasses, promovendo o princípio aberto/fechado.",
+        "hint": "A superclasse define o 'quando', a subclasse define o 'quem'.",
+        "source": "https://refactoring.guru/pt-br/design-patterns/factory-method"
+      },
+      {
+        "id": 3,
+        "category": "structural",
+        "pattern_name": "Adapter",
+        "difficulty": 1,
+        "question": "Você precisa integrar uma biblioteca externa com uma interface incompatível ao seu sistema. Qual padrão resolve isso sem alterar o código existente?",
+        "options": [
+          {
+            "text": "Facade",
+            "is_correct": false
+          },
+          {
+            "text": "Proxy",
+            "is_correct": false
+          },
+          {
+            "text": "Adapter",
+            "is_correct": true
+          },
+          {
+            "text": "Bridge",
+            "is_correct": false
+          }
+        ],
+        "explanation": "O Adapter age como um tradutor entre duas interfaces incompatíveis, permitindo que colaborem sem mudanças no código original.",
+        "hint": "Pense no adaptador de tomada que você usa em viagens internacionais.",
+        "source": "https://refactoring.guru/pt-br/design-patterns/adapter"
+      },
+      {
+        "id": 4,
+        "category": "behavioral",
+        "pattern_name": "Observer",
+        "difficulty": 1,
+        "question": "Qual padrão define uma dependência um-para-muitos, de forma que quando um objeto muda de estado, todos os seus dependentes são notificados automaticamente?",
+        "options": [
+          {
+            "text": "Mediator",
+            "is_correct": false
+          },
+          {
+            "text": "Command",
+            "is_correct": false
+          },
+          {
+            "text": "Observer",
+            "is_correct": true
+          },
+          {
+            "text": "State",
+            "is_correct": false
+          }
+        ],
+        "explanation": "O Observer estabelece uma assinatura (subscribe/publish) onde o sujeito notifica seus observadores a cada mudança de estado.",
+        "hint": "Pense em uma newsletter: você assina e recebe atualizações automaticamente.",
+        "source": "https://refactoring.guru/pt-br/design-patterns/observer"
+      },
+      {
+        "id": 5,
+        "category": "structural",
+        "pattern_name": "Facade",
+        "difficulty": 1,
+        "question": "Qual padrão fornece uma interface simplificada para um conjunto complexo de subsistemas?",
+        "options": [
+          {
+            "text": "Facade",
+            "is_correct": true
+          },
+          {
+            "text": "Composite",
+            "is_correct": false
+          },
+          {
+            "text": "Adapter",
+            "is_correct": false
+          },
+          {
+            "text": "Flyweight",
+            "is_correct": false
+          }
+        ],
+        "explanation": "O Facade esconde a complexidade interna de um subsistema expondo apenas os métodos de alto nível que o cliente precisa.",
+        "hint": "Pense no painel de um carro: você não interage com cada peça do motor, apenas com o volante e os pedais.",
+        "source": "https://refactoring.guru/pt-br/design-patterns/facade"
+      },
+      {
+        "id": 6,
+        "category": "behavioral",
+        "pattern_name": "Strategy",
+        "difficulty": 1,
+        "question": "Qual padrão permite definir uma família de algoritmos, encapsulá-los e torná-los intercambiáveis em tempo de execução?",
+        "options": [
+          {
+            "text": "Template Method",
+            "is_correct": false
+          },
+          {
+            "text": "Strategy",
+            "is_correct": true
+          },
+          {
+            "text": "State",
+            "is_correct": false
+          },
+          {
+            "text": "Command",
+            "is_correct": false
+          }
+        ],
+        "explanation": "O Strategy extrai algoritmos em classes separadas e permite trocá-los dinamicamente, sem alterar o contexto que os usa.",
+        "hint": "Pense em um app de navegação: você troca entre 'mais rápida', 'mais curta' ou 'evitar pedágios' sem mudar o mapa.",
+        "source": "https://refactoring.guru/pt-br/design-patterns/strategy"
+      },
+      {
+        "id": 7,
+        "category": "creational",
+        "pattern_name": "Builder",
+        "difficulty": 1,
+        "question": "Qual padrão é mais adequado para construir um objeto complexo passo a passo, permitindo diferentes representações com o mesmo processo de construção?",
+        "options": [
+          {
+            "text": "Abstract Factory",
+            "is_correct": false
+          },
+          {
+            "text": "Prototype",
+            "is_correct": false
+          },
+          {
+            "text": "Singleton",
+            "is_correct": false
+          },
+          {
+            "text": "Builder",
+            "is_correct": true
+          }
+        ],
+        "explanation": "O Builder separa a construção de um objeto complexo da sua representação final, possibilitando criar variações com o mesmo passo a passo.",
+        "hint": "Pense em um pedido de lanche: você monta etapa por etapa (pão, carne, molho) e no final chama build().",
+        "source": "https://refactoring.guru/pt-br/design-patterns/builder"
+      },
+      {
+        "id": 8,
+        "category": "structural",
+        "pattern_name": "Decorator",
+        "difficulty": 1,
+        "question": "Qual padrão permite adicionar responsabilidades a um objeto dinamicamente, sem alterar sua classe original?",
+        "options": [
+          {
+            "text": "Decorator",
+            "is_correct": true
+          },
+          {
+            "text": "Proxy",
+            "is_correct": false
+          },
+          {
+            "text": "Bridge",
+            "is_correct": false
+          },
+          {
+            "text": "Composite",
+            "is_correct": false
+          }
+        ],
+        "explanation": "O Decorator envolve um objeto em outro que implementa a mesma interface, adicionando comportamento antes ou depois da delegação.",
+        "hint": "Pense em um café: você começa com o expresso e vai decorando com leite, chantilly, calda de chocolate…",
+        "source": "https://refactoring.guru/pt-br/design-patterns/decorator"
+      },
+      {
+        "id": 9,
+        "category": "behavioral",
+        "pattern_name": "Template Method",
+        "difficulty": 1,
+        "question": "Qual padrão define o esqueleto de um algoritmo em uma superclasse, deixando que subclasses sobrescrevam etapas específicas sem alterar a estrutura geral?",
+        "options": [
+          {
+            "text": "Strategy",
+            "is_correct": false
+          },
+          {
+            "text": "Template Method",
+            "is_correct": true
+          },
+          {
+            "text": "Observer",
+            "is_correct": false
+          },
+          {
+            "text": "Iterator",
+            "is_correct": false
+          }
+        ],
+        "explanation": "O Template Method fixa o fluxo geral do algoritmo na superclasse e abre hooks para que subclasses personalizem partes específicas.",
+        "hint": "Pense em uma receita impressa: o passo a passo é fixo, mas cada chef pode usar ingredientes diferentes em cada etapa.",
+        "source": "https://refactoring.guru/pt-br/design-patterns/template-method"
+      },
+      {
+        "id": 10,
+        "category": "structural",
+        "pattern_name": "Proxy",
+        "difficulty": 1,
+        "question": "Qual padrão fornece um substituto ou marcador de posição para outro objeto, controlando o acesso a ele?",
+        "options": [
+          {
+            "text": "Adapter",
+            "is_correct": false
+          },
+          {
+            "text": "Facade",
+            "is_correct": false
+          },
+          {
+            "text": "Proxy",
+            "is_correct": true
+          },
+          {
+            "text": "Flyweight",
+            "is_correct": false
+          }
+        ],
+        "explanation": "O Proxy implementa a mesma interface do objeto real e intercepta as chamadas, podendo adicionar controle de acesso, cache ou logging.",
+        "hint": "Pense em um cartão de crédito: ele representa seu dinheiro no banco e controla quando e como o saldo é acessado.",
+        "source": "https://refactoring.guru/pt-br/design-patterns/proxy"
+      },
+      {
+        "id": 11,
+        "category": "creational",
+        "pattern_name": "Abstract Factory",
+        "difficulty": 2,
+        "question": "Qual a principal diferença entre Abstract Factory e Factory Method?",
+        "options": [
+          {
+            "text": "Abstract Factory usa herança; Factory Method usa composição",
+            "is_correct": false
+          },
+          {
+            "text": "Abstract Factory cria famílias de objetos relacionados; Factory Method cria um único tipo de objeto",
+            "is_correct": true
+          },
+          {
+            "text": "Factory Method é mais complexo que Abstract Factory",
+            "is_correct": false
+          },
+          {
+            "text": "Não há diferença prática entre os dois padrões",
+            "is_correct": false
+          }
+        ],
+        "explanation": "O Abstract Factory fornece uma interface para criar famílias inteiras de objetos relacionados, enquanto o Factory Method lida com a criação de um único produto, delegando a decisão para subclasses.",
+        "hint": "Pense em uma fábrica de móveis: ela produz cadeira, mesa e sofá no mesmo estilo. Isso é uma 'família'.",
+        "source": "https://refactoring.guru/pt-br/design-patterns/abstract-factory"
+      },
+      {
+        "id": 12,
+        "category": "creational",
+        "pattern_name": "Prototype",
+        "difficulty": 2,
+        "question": "Em qual situação o padrão Prototype é mais vantajoso que o Builder?",
+        "options": [
+          {
+            "text": "Quando a construção do objeto envolve muitas etapas configuráveis",
+            "is_correct": false
+          },
+          {
+            "text": "Quando você precisa criar objetos cujas classes são desconhecidas em tempo de compilação",
+            "is_correct": false
+          },
+          {
+            "text": "Quando clonar um objeto existente é mais barato que criá-lo do zero",
+            "is_correct": true
+          },
+          {
+            "text": "Quando é necessário garantir uma única instância do objeto",
+            "is_correct": false
+          }
+        ],
+        "explanation": "O Prototype brilha quando a inicialização de um objeto é cara — como carregar dados de banco ou processar arquivos. Clonar o protótipo já inicializado é muito mais eficiente.",
+        "hint": "Pense em um documento com formatação complexa: é mais rápido duplicar do que recriar do zero.",
+        "source": "https://refactoring.guru/pt-br/design-patterns/prototype"
+      },
+      {
+        "id": 13,
+        "category": "structural",
+        "pattern_name": "Bridge",
+        "difficulty": 2,
+        "question": "O padrão Bridge separa uma abstração de sua implementação. Qual problema ele resolve diretamente?",
+        "options": [
+          {
+            "text": "Explosão combinatória de subclasses ao combinar múltiplas dimensões de variação",
+            "is_correct": true
+          },
+          {
+            "text": "Necessidade de uma interface única para subsistemas complexos",
+            "is_correct": false
+          },
+          {
+            "text": "Controle de acesso a objetos sensíveis",
+            "is_correct": false
+          },
+          {
+            "text": "Adição dinâmica de comportamentos a objetos",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Sem o Bridge, combinar 3 formas com 3 plataformas de renderização exigiria 9 subclasses. Com o Bridge, você tem 3 + 3 = 6 classes independentes, eliminando a explosão combinatória.",
+        "hint": "Pense em controles remotos (abstração) e aparelhos eletrônicos (implementação): qualquer controle deve funcionar com qualquer aparelho.",
+        "source": "https://refactoring.guru/pt-br/design-patterns/bridge"
+      },
+      {
+        "id": 14,
+        "category": "structural",
+        "pattern_name": "Composite",
+        "difficulty": 2,
+        "question": "Qual é a característica central do padrão Composite que o diferencia dos demais padrões estruturais?",
+        "options": [
+          {
+            "text": "Permite que objetos individuais e composições sejam tratados uniformemente pelo cliente",
+            "is_correct": true
+          },
+          {
+            "text": "Adiciona comportamento a objetos em tempo de execução",
+            "is_correct": false
+          },
+          {
+            "text": "Converte a interface de uma classe em outra esperada pelo cliente",
+            "is_correct": false
+          },
+          {
+            "text": "Restringe o acesso a um objeto através de um intermediário",
+            "is_correct": false
+          }
+        ],
+        "explanation": "O Composite organiza objetos em árvores e permite que o cliente trate um objeto folha e um nó composto da mesma forma, via interface comum.",
+        "hint": "Pense em um sistema de arquivos: você move uma pasta ou um arquivo com o mesmo comando, sem saber o que está dentro.",
+        "source": "https://refactoring.guru/pt-br/design-patterns/composite"
+      },
+      {
+        "id": 15,
+        "category": "structural",
+        "pattern_name": "Flyweight",
+        "difficulty": 2,
+        "question": "O Flyweight divide o estado de um objeto em 'intrínseco' e 'extrínseco'. O que isso significa na prática?",
+        "options": [
+          {
+            "text": "Estado intrínseco é compartilhado e imutável; extrínseco é único por contexto e passado pelo cliente",
+            "is_correct": true
+          },
+          {
+            "text": "Estado intrínseco muda com frequência; extrínseco é fixo durante o ciclo de vida",
+            "is_correct": false
+          },
+          {
+            "text": "Ambos os estados são armazenados no Flyweight para economizar memória",
+            "is_correct": false
+          },
+          {
+            "text": "Estado extrínseco é herdado da superclasse; intrínseco é definido pela subclasse",
+            "is_correct": false
+          }
+        ],
+        "explanation": "O estado intrínseco (ex: textura de uma árvore) é compartilhado entre milhares de instâncias. O estado extrínseco (ex: posição x,y de cada árvore) é fornecido pelo cliente a cada chamada, evitando duplicação em memória.",
+        "hint": "Pense em um jogo com mil árvores: a textura é igual para todas (intrínseco), mas a posição de cada uma é diferente (extrínseco).",
+        "source": "https://refactoring.guru/pt-br/design-patterns/flyweight"
+      },
+      {
+        "id": 16,
+        "category": "behavioral",
+        "pattern_name": "Chain of Responsibility",
+        "difficulty": 2,
+        "question": "Qual é a principal vantagem do Chain of Responsibility em relação a uma série de if-else encadeados?",
+        "options": [
+          {
+            "text": "É mais rápido em tempo de execução que condicionais",
+            "is_correct": false
+          },
+          {
+            "text": "Permite adicionar ou reordenar handlers sem modificar o código existente",
+            "is_correct": true
+          },
+          {
+            "text": "Garante que todos os handlers sempre processem a requisição",
+            "is_correct": false
+          },
+          {
+            "text": "Elimina a necessidade de classes abstratas na hierarquia",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Com Chain of Responsibility, cada handler decide se processa ou passa adiante. Novos handlers podem ser inseridos ou removidos da cadeia sem tocar nos existentes, respeitando o princípio aberto/fechado.",
+        "hint": "Pense no suporte técnico: nível 1 tenta resolver; se não consegue, passa para o nível 2, depois para o especialista.",
+        "source": "https://refactoring.guru/pt-br/design-patterns/chain-of-responsibility"
+      },
+      {
+        "id": 17,
+        "category": "behavioral",
+        "pattern_name": "Command",
+        "difficulty": 2,
+        "question": "Além de encapsular uma requisição como objeto, qual funcionalidade o padrão Command facilita naturalmente?",
+        "options": [
+          {
+            "text": "Criação de objetos sem especificar suas classes concretas",
+            "is_correct": false
+          },
+          {
+            "text": "Implementação de undo/redo, filas e log de operações",
+            "is_correct": true
+          },
+          {
+            "text": "Notificação automática de múltiplos objetos sobre mudanças de estado",
+            "is_correct": false
+          },
+          {
+            "text": "Compartilhamento eficiente de objetos com estado similar",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Como cada operação vira um objeto Command com estado, é trivial armazenar o histórico para desfazer, enfileirar comandos para execução futura ou registrar auditoria.",
+        "hint": "Pense no Ctrl+Z: cada ação editada foi salva como um objeto que sabe como se desfazer.",
+        "source": "https://refactoring.guru/pt-br/design-patterns/command"
+      },
+      {
+        "id": 18,
+        "category": "behavioral",
+        "pattern_name": "Iterator",
+        "difficulty": 2,
+        "question": "Qual problema o padrão Iterator resolve ao percorrer uma coleção?",
+        "options": [
+          {
+            "text": "Reduz o consumo de memória ao carregar elementos sob demanda",
+            "is_correct": false
+          },
+          {
+            "text": "Oculta a estrutura interna da coleção, expondo apenas a interface de travessia",
+            "is_correct": true
+          },
+          {
+            "text": "Garante que a coleção seja percorrida apenas uma vez",
+            "is_correct": false
+          },
+          {
+            "text": "Permite modificar a coleção enquanto ela é percorrida com segurança",
+            "is_correct": false
+          }
+        ],
+        "explanation": "O Iterator abstrai como a coleção é percorrida — seja uma lista, árvore ou grafo — expondo apenas hasNext() e next(). O cliente não precisa conhecer a estrutura interna.",
+        "hint": "Pense em um controle remoto de streaming: você navega pelos filmes sem saber se estão numa lista, grade ou árvore de categorias.",
+        "source": "https://refactoring.guru/pt-br/design-patterns/iterator"
+      },
+      {
+        "id": 19,
+        "category": "behavioral",
+        "pattern_name": "Mediator",
+        "difficulty": 2,
+        "question": "O Mediator e o Observer parecem similares. Qual é a diferença fundamental entre eles?",
+        "options": [
+          {
+            "text": "Observer é unidirecional; Mediator permite comunicação bidirecional",
+            "is_correct": false
+          },
+          {
+            "text": "No Mediator, os objetos não se comunicam diretamente — tudo passa por um ponto central; no Observer, o sujeito notifica diretamente seus assinantes",
+            "is_correct": true
+          },
+          {
+            "text": "Mediator é um padrão criacional; Observer é comportamental",
+            "is_correct": false
+          },
+          {
+            "text": "Observer centraliza a lógica de negócio; Mediator a distribui",
+            "is_correct": false
+          }
+        ],
+        "explanation": "No Observer, o sujeito conhece seus assinantes e os notifica diretamente. No Mediator, nenhum componente se conhece — todos falam apenas com o mediador, que coordena as interações.",
+        "hint": "Pense na torre de controle de um aeroporto: os aviões não se falam entre si, tudo passa pela torre (mediador).",
+        "source": "https://refactoring.guru/pt-br/design-patterns/mediator"
+      },
+      {
+        "id": 20,
+        "category": "behavioral",
+        "pattern_name": "Memento",
+        "difficulty": 2,
+        "question": "O Memento captura o estado interno de um objeto. Como ele preserva o encapsulamento?",
+        "options": [
+          {
+            "text": "Tornando todos os atributos do objeto públicos temporariamente durante o snapshot",
+            "is_correct": false
+          },
+          {
+            "text": "Delegando a criação e restauração do snapshot ao próprio objeto originador, sem expor seus internos a outros",
+            "is_correct": true
+          },
+          {
+            "text": "Serializando o objeto para JSON e armazenando externamente",
+            "is_correct": false
+          },
+          {
+            "text": "Usando herança para que o Caretaker acesse os atributos protegidos",
+            "is_correct": false
+          }
+        ],
+        "explanation": "O originador cria o Memento a partir de seus próprios internos e sabe como restaurá-lo. O Caretaker apenas guarda e devolve o Memento opaco, sem nunca inspecionar seu conteúdo.",
+        "hint": "Pense num cofre: o dono sabe o que guarda lá dentro; o banco só armazena o cofre sem ver o conteúdo.",
+        "source": "https://refactoring.guru/pt-br/design-patterns/memento"
+      },
+      {
+        "id": 21,
+        "category": "behavioral",
+        "pattern_name": "State",
+        "difficulty": 2,
+        "question": "Qual é a semelhança estrutural entre State e Strategy, e o que os diferencia conceitualmente?",
+        "options": [
+          {
+            "text": "São idênticos: apenas o nome muda conforme o contexto de uso",
+            "is_correct": false
+          },
+          {
+            "text": "Ambos encapsulam comportamento em objetos separados, mas no State os próprios estados controlam as transições; no Strategy o cliente escolhe o algoritmo",
+            "is_correct": true
+          },
+          {
+            "text": "State usa composição; Strategy usa herança",
+            "is_correct": false
+          },
+          {
+            "text": "Strategy permite transições automáticas; State exige intervenção do cliente",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Estruturalmente são quase idênticos — comportamento em classes separadas. A diferença é de intenção: no State, os objetos de estado conhecem uns aos outros e gerenciam transições automaticamente; no Strategy, o cliente é quem troca o algoritmo conscientemente.",
+        "hint": "Um semáforo troca de vermelho para verde sozinho (State). Você escolhe a rota no GPS (Strategy).",
+        "source": "https://refactoring.guru/pt-br/design-patterns/state"
+      },
+      {
+        "id": 22,
+        "category": "behavioral",
+        "pattern_name": "Visitor",
+        "difficulty": 2,
+        "question": "O Visitor permite adicionar operações a uma hierarquia de classes sem modificá-las. Qual mecanismo torna isso possível?",
+        "options": [
+          {
+            "text": "Herança múltipla entre o Visitor e as classes da hierarquia",
+            "is_correct": false
+          },
+          {
+            "text": "Double dispatch: o elemento aceita o visitor e o visitor executa a operação específica para aquele tipo",
+            "is_correct": true
+          },
+          {
+            "text": "Reflection para inspecionar o tipo do objeto em tempo de execução",
+            "is_correct": false
+          },
+          {
+            "text": "Sobrecarga de métodos na classe base da hierarquia",
+            "is_correct": false
+          }
+        ],
+        "explanation": "O elemento chama accept(visitor), que por sua vez chama visit(this) no visitor. Essa dupla chamada — double dispatch — garante que a implementação correta do visitor seja invocada para cada tipo concreto.",
+        "hint": "Pense num inspetor fiscal que visita diferentes tipos de empresa: cada empresa o recebe (accept) e ele aplica a auditoria específica para aquele tipo (visit).",
+        "source": "https://refactoring.guru/pt-br/design-patterns/visitor"
+      },
+      {
+        "id": 23,
+        "category": "structural",
+        "pattern_name": "Proxy",
+        "difficulty": 2,
+        "question": "Quais são os três tipos mais comuns de Proxy e o que cada um controla?",
+        "options": [
+          {
+            "text": "Proxy remoto (acesso a objetos em outro processo), virtual (criação lazy de objetos pesados) e de proteção (controle de permissões)",
+            "is_correct": true
+          },
+          {
+            "text": "Proxy de cache, de log e de compressão",
+            "is_correct": false
+          },
+          {
+            "text": "Proxy de herança, de composição e de delegação",
+            "is_correct": false
+          },
+          {
+            "text": "Proxy síncrono, assíncrono e reativo",
+            "is_correct": false
+          }
+        ],
+        "explanation": "O Proxy remoto abstrai comunicação de rede; o virtual adia a criação de objetos custosos até serem realmente necessários; o de proteção filtra chamadas com base em permissões do chamador.",
+        "hint": "Pense: acesso remoto a outro servidor, thumbnail antes de carregar a imagem full, e autenticação antes de abrir um recurso.",
+        "source": "https://refactoring.guru/pt-br/design-patterns/proxy"
+      },
+      {
+        "id": 24,
+        "category": "creational",
+        "pattern_name": "Builder",
+        "difficulty": 2,
+        "question": "Qual é o papel do Director no padrão Builder e em que situação ele pode ser omitido?",
+        "options": [
+          {
+            "text": "O Director valida o objeto final; pode ser omitido quando a validação não é necessária",
+            "is_correct": false
+          },
+          {
+            "text": "O Director define a ordem dos passos de construção; pode ser omitido quando o cliente chama os passos diretamente",
+            "is_correct": true
+          },
+          {
+            "text": "O Director armazena o produto final; pode ser omitido quando o Builder tem memória própria",
+            "is_correct": false
+          },
+          {
+            "text": "O Director é sempre obrigatório no padrão Builder",
+            "is_correct": false
+          }
+        ],
+        "explanation": "O Director encapsula receitas de construção reutilizáveis (ex: buildSportsCar()). Quando o cliente precisa de um produto totalmente customizado, ele pode chamar os métodos do Builder diretamente, dispensando o Director.",
+        "hint": "O Director é como um gerente de obra com um projeto padrão. Se o cliente quiser algo completamente personalizado, ele mesmo dirige a construção.",
+        "source": "https://refactoring.guru/pt-br/design-patterns/builder"
+      },
+      {
+        "id": 25,
+        "category": "structural",
+        "pattern_name": "Decorator",
+        "difficulty": 2,
+        "question": "Por que o Decorator é preferível à herança quando se trata de adicionar comportamentos opcionais?",
+        "options": [
+          {
+            "text": "Porque herança é mais lenta em tempo de execução",
+            "is_correct": false
+          },
+          {
+            "text": "Porque com herança cada combinação de comportamentos exige uma subclasse, enquanto Decorators podem ser compostos livremente em runtime",
+            "is_correct": true
+          },
+          {
+            "text": "Porque Decorator permite alterar o comportamento da classe base diretamente",
+            "is_correct": false
+          },
+          {
+            "text": "Porque herança não funciona com interfaces",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Com 3 comportamentos opcionais via herança você precisaria de até 8 subclasses para cobrir todas as combinações. Com Decorator, você empilha os wrappers que quiser em runtime: novo Decorator(A, new Decorator(B, base)).",
+        "hint": "Pense nas coberturas de pizza: com herança você precisaria de uma classe PizzaQueijoBaconAzeitona. Com Decorator, você empilha os ingredientes.",
+        "source": "https://refactoring.guru/pt-br/design-patterns/decorator"
+      },
+      {
+        "id": 26,
+        "category": "behavioral",
+        "pattern_name": "Strategy",
+        "difficulty": 2,
+        "question": "Um sistema de e-commerce precisa calcular frete por Correios, FedEx ou retirada na loja, podendo mudar o método em runtime. Qual padrão se encaixa melhor e por quê?",
+        "options": [
+          {
+            "text": "Template Method, pois o fluxo de cálculo é sempre o mesmo",
+            "is_correct": false
+          },
+          {
+            "text": "Strategy, pois encapsula cada algoritmo de cálculo de frete numa classe separada e permite troca em runtime",
+            "is_correct": true
+          },
+          {
+            "text": "State, pois o carrinho muda de estado conforme o método de entrega",
+            "is_correct": false
+          },
+          {
+            "text": "Chain of Responsibility, pois cada transportadora tenta calcular o frete em sequência",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Cada forma de calcular frete é um algoritmo independente (Strategy). O contexto (carrinho) delega o cálculo para a estratégia ativa, que pode ser trocada em runtime sem alterar o restante do sistema.",
+        "hint": "O cliente escolhe conscientemente o método de entrega — isso é Strategy, não State.",
+        "source": "https://refactoring.guru/pt-br/design-patterns/strategy"
+      },
+      {
+        "id": 27,
+        "category": "behavioral",
+        "pattern_name": "Template Method",
+        "difficulty": 2,
+        "question": "O que são 'hooks' no contexto do Template Method e como eles diferem dos métodos abstratos?",
+        "options": [
+          {
+            "text": "Hooks são métodos abstratos obrigatórios; métodos abstratos são opcionais",
+            "is_correct": false
+          },
+          {
+            "text": "Hooks têm implementação padrão vazia e são opcionais; métodos abstratos devem ser obrigatoriamente sobrescritos pelas subclasses",
+            "is_correct": true
+          },
+          {
+            "text": "Hooks e métodos abstratos são sinônimos no Template Method",
+            "is_correct": false
+          },
+          {
+            "text": "Hooks alteram a ordem dos passos; métodos abstratos definem o conteúdo dos passos",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Métodos abstratos forçam a subclasse a fornecer implementação. Hooks são opcionais — têm corpo vazio ou comportamento padrão na superclasse — permitindo que subclasses os sobrescrevam apenas quando necessário.",
+        "hint": "Pense num formulário web: alguns campos são obrigatórios (abstract), outros são opcionais e já vêm preenchidos com um padrão (hook).",
+        "source": "https://refactoring.guru/pt-br/design-patterns/template-method"
+      },
+      {
+        "id": 28,
+        "category": "structural",
+        "pattern_name": "Adapter",
+        "difficulty": 2,
+        "question": "Quais são as duas formas de implementar o Adapter e qual é a diferença entre elas?",
+        "options": [
+          {
+            "text": "Adapter de interface e Adapter de classe; o de interface usa composição, o de classe usa herança múltipla",
+            "is_correct": true
+          },
+          {
+            "text": "Adapter síncrono e assíncrono; diferem apenas no modo de execução",
+            "is_correct": false
+          },
+          {
+            "text": "Adapter de entrada e de saída; um adapta requisições, o outro adapta respostas",
+            "is_correct": false
+          },
+          {
+            "text": "Adapter concreto e abstrato; apenas o concreto pode ser instanciado",
+            "is_correct": false
+          }
+        ],
+        "explanation": "O Adapter de objeto (composição) envolve o adaptado e é mais flexível — funciona com subclasses. O Adapter de classe (herança múltipla) herda de ambas as interfaces, disponível em linguagens que suportam herança múltipla.",
+        "hint": "Em Python e C++ dá pra herdar de duas classes; em Java e C# você precisa usar composição.",
+        "source": "https://refactoring.guru/pt-br/design-patterns/adapter"
+      },
+      {
+        "id": 29,
+        "category": "behavioral",
+        "pattern_name": "Observer",
+        "difficulty": 2,
+        "question": "Qual problema pode surgir quando um Observer modifica o estado do Subject durante uma notificação?",
+        "options": [
+          {
+            "text": "O Observer perde a referência ao Subject",
+            "is_correct": false
+          },
+          {
+            "text": "Pode ocorrer um loop infinito de notificações se não houver controle de reentrada",
+            "is_correct": true
+          },
+          {
+            "text": "Os demais Observers deixam de ser notificados automaticamente",
+            "is_correct": false
+          },
+          {
+            "text": "O Subject é destruído pelo garbage collector durante a notificação",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Se o Observer chama um método que muda o estado do Subject dentro de update(), isso dispara nova notificação, que chama update() novamente, podendo criar um loop infinito ou comportamento imprevisível.",
+        "hint": "Pense num microfone perto de uma caixa de som: o som captado realimenta a caixa, que amplifica mais, criando o chiado de feedback.",
+        "source": "https://refactoring.guru/pt-br/design-patterns/observer"
+      },
+      {
+        "id": 30,
+        "category": "structural",
+        "pattern_name": "Facade",
+        "difficulty": 2,
+        "question": "Facade e Adapter parecem similares pois ambos envolvem interfaces. O que os diferencia fundamentalmente?",
+        "options": [
+          {
+            "text": "Facade simplifica uma interface complexa para o cliente; Adapter converte uma interface incompatível para outra esperada",
+            "is_correct": true
+          },
+          {
+            "text": "Facade funciona com múltiplas classes; Adapter funciona com apenas uma",
+            "is_correct": false
+          },
+          {
+            "text": "Adapter é um padrão criacional; Facade é comportamental",
+            "is_correct": false
+          },
+          {
+            "text": "Facade oculta erros; Adapter os converte em exceções",
+            "is_correct": false
+          }
+        ],
+        "explanation": "O Adapter tem foco em compatibilidade — faz duas interfaces incompatíveis funcionarem juntas. O Facade tem foco em simplicidade — esconde a complexidade de um subsistema expondo uma interface de alto nível.",
+        "hint": "Adapter é um tradutor entre idiomas diferentes. Facade é um recepcionista que resolve tudo por você.",
+        "source": "https://refactoring.guru/pt-br/design-patterns/facade"
+      },
+      {
+        "id": 31,
+        "category": "behavioral",
+        "pattern_name": "Visitor",
+        "difficulty": 3,
+        "question": "O Visitor viola o princípio aberto/fechado para as classes da hierarquia visitada. Em que situação essa troca é aceitável?",
+        "options": [
+          {
+            "text": "Quando a hierarquia é estável e muda raramente, mas as operações sobre ela crescem com frequência",
+            "is_correct": true
+          },
+          {
+            "text": "Quando a hierarquia cresce com frequência e as operações são fixas",
+            "is_correct": false
+          },
+          {
+            "text": "Quando todas as classes da hierarquia implementam a mesma interface",
+            "is_correct": false
+          },
+          {
+            "text": "Quando o desempenho em runtime é mais importante que a manutenibilidade",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Adicionar um novo elemento à hierarquia exige atualizar todos os Visitors existentes. Porém, adicionar uma nova operação é trivial — basta criar um novo Visitor. O padrão vale a pena quando a hierarquia é fechada e as operações proliferam.",
+        "hint": "ASTs de compiladores são um exemplo clássico: os nós raramente mudam, mas as análises (lint, type-check, codegen) crescem sempre.",
+        "source": "https://refactoring.guru/pt-br/design-patterns/visitor"
+      },
+      {
+        "id": 32,
+        "category": "structural",
+        "pattern_name": "Bridge",
+        "difficulty": 3,
+        "question": "Como o Bridge se relaciona com o princípio de design 'prefira composição à herança' e por que isso importa em linguagens como TypeScript?",
+        "options": [
+          {
+            "text": "Bridge usa herança para conectar abstração e implementação, sendo inadequado em TypeScript",
+            "is_correct": false
+          },
+          {
+            "text": "Bridge substitui herança por composição: a abstração contém uma referência à implementação, permitindo variar ambas independentemente em tempo de execução",
+            "is_correct": true
+          },
+          {
+            "text": "Bridge é irrelevante em TypeScript pois interfaces já resolvem o problema de múltipla herança",
+            "is_correct": false
+          },
+          {
+            "text": "Bridge e composição são conceitos opostos — Bridge usa herança múltipla explicitamente",
+            "is_correct": false
+          }
+        ],
+        "explanation": "No Bridge, a abstração possui (has-a) uma instância da implementação em vez de estendê-la (is-a). Em TypeScript, onde não há herança múltipla, isso é especialmente valioso: você injeta a implementação via construtor e pode trocá-la em runtime.",
+        "hint": "Em TS, pense em injetar um DatabaseDriver via construtor no seu Repository em vez de herdar de MySQLRepository.",
+        "source": "https://refactoring.guru/pt-br/design-patterns/bridge"
+      },
+      {
+        "id": 33,
+        "category": "behavioral",
+        "pattern_name": "Chain of Responsibility",
+        "difficulty": 3,
+        "question": "Em um pipeline de middlewares HTTP (como Express.js), qual variação do Chain of Responsibility é aplicada e o que a diferencia da versão clássica do GoF?",
+        "options": [
+          {
+            "text": "A versão clássica — cada middleware decide se passa ou encerra, idêntico ao GoF",
+            "is_correct": false
+          },
+          {
+            "text": "Uma variação onde todos os handlers sempre executam, ao contrário do GoF onde o primeiro handler adequado encerra a cadeia",
+            "is_correct": false
+          },
+          {
+            "text": "Uma variação pipeline onde cada handler processa e passa adiante obrigatoriamente, e o encerramento é explícito via next() em vez de implícito por tipo",
+            "is_correct": true
+          },
+          {
+            "text": "Não é Chain of Responsibility — middlewares HTTP implementam o padrão Decorator",
+            "is_correct": false
+          }
+        ],
+        "explanation": "No GoF clássico, o handler adequado encerra a cadeia. Em pipelines como Express, todos os middlewares executam na ordem — o encerramento é explícito (não chamar next() ou chamar res.end()). É uma variação orientada a pipeline, não a seleção exclusiva.",
+        "hint": "Em Express, se você não chamar next(), a requisição para. No GoF clássico, o handler certo simplesmente não repassa.",
+        "source": "https://refactoring.guru/pt-br/design-patterns/chain-of-responsibility"
+      },
+      {
+        "id": 34,
+        "category": "creational",
+        "pattern_name": "Abstract Factory",
+        "difficulty": 3,
+        "question": "Como você implementaria Abstract Factory em TypeScript sem herança de classes, usando apenas interfaces e funções?",
+        "options": [
+          {
+            "text": "Não é possível — Abstract Factory exige classes abstratas e herança",
+            "is_correct": false
+          },
+          {
+            "text": "Criando uma interface de factory com métodos de criação e implementando-a em objetos literais ou funções que retornam os produtos corretos",
+            "is_correct": true
+          },
+          {
+            "text": "Usando apenas generics para parametrizar os tipos dos produtos criados",
+            "is_correct": false
+          },
+          {
+            "text": "Usando decorators do TypeScript para marcar os métodos de criação",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Em TS, uma interface como UIFactory { createButton(): Button; createCheckbox(): Checkbox } pode ser satisfeita por um objeto literal — sem classes. Isso é idiomatic TS e respeita totalmente o contrato do Abstract Factory.",
+        "hint": "const darkFactory: UIFactory = { createButton: () => new DarkButton(), createCheckbox: () => new DarkCheckbox() }",
+        "source": "https://refactoring.guru/pt-br/design-patterns/abstract-factory"
+      },
+      {
+        "id": 35,
+        "category": "behavioral",
+        "pattern_name": "Memento",
+        "difficulty": 3,
+        "question": "Qual é o impacto do Memento na memória e como mitigá-lo em sistemas com histórico profundo?",
+        "options": [
+          {
+            "text": "O impacto é negligenciável pois Mementos são objetos leves por definição",
+            "is_correct": false
+          },
+          {
+            "text": "Cada snapshot armazena o estado completo, podendo consumir muita memória; mitiga-se com snapshots incrementais (só o delta) ou limitando o tamanho do histórico",
+            "is_correct": true
+          },
+          {
+            "text": "O Memento comprime automaticamente o estado antes de armazenar",
+            "is_correct": false
+          },
+          {
+            "text": "O problema de memória é resolvido usando o padrão Flyweight junto com o Memento",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Se o estado do objeto é grande (ex: um documento de 50MB), cada snapshot consome 50MB. Soluções: armazenar apenas as diferenças (delta/patch), limitar o número de snapshots ou usar compressão explícita antes de salvar o Memento.",
+        "hint": "Git usa delta compression entre commits — não salva uma cópia completa do repositório a cada commit.",
+        "source": "https://refactoring.guru/pt-br/design-patterns/memento"
+      },
+      {
+        "id": 36,
+        "category": "structural",
+        "pattern_name": "Composite",
+        "difficulty": 3,
+        "question": "O Composite tem uma tensão de design: onde colocar as operações de gerenciamento de filhos (add, remove)? Quais são as implicações de cada abordagem?",
+        "options": [
+          {
+            "text": "Sempre na interface Component: máxima uniformidade, mas folhas herdam métodos sem sentido",
+            "is_correct": false
+          },
+          {
+            "text": "Sempre na classe Composite: interface limpa para folhas, mas o cliente precisa fazer downcast para gerenciar filhos",
+            "is_correct": false
+          },
+          {
+            "text": "É uma troca entre segurança de tipo (métodos só no Composite, exigindo downcast) e transparência (métodos na interface Component, com folhas lançando exceção ou ficando vazias)",
+            "is_correct": true
+          },
+          {
+            "text": "A posição dos métodos é irrelevante — o comportamento é idêntico em ambos os casos",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Se add/remove ficam na interface, folhas precisam implementá-los (lançando exceção ou vazio) — mais transparente mas menos seguro. Se ficam só no Composite, a interface fica limpa mas o cliente perde a uniformidade e precisa de instanceof/downcast.",
+        "hint": "O GoF chama isso de 'safety vs. transparency tradeoff' — não há resposta certa universal.",
+        "source": "https://refactoring.guru/pt-br/design-patterns/composite"
+      },
+      {
+        "id": 37,
+        "category": "creational",
+        "pattern_name": "Singleton",
+        "difficulty": 3,
+        "question": "Por que o Singleton é frequentemente considerado um antipadrão em sistemas modernos e como substituí-lo?",
+        "options": [
+          {
+            "text": "Porque é difícil de implementar corretamente em linguagens orientadas a objetos",
+            "is_correct": false
+          },
+          {
+            "text": "Porque introduz estado global oculto, dificulta testes unitários (mocking) e cria acoplamento implícito; substitui-se por injeção de dependência",
+            "is_correct": true
+          },
+          {
+            "text": "Porque não funciona em ambientes multithread",
+            "is_correct": false
+          },
+          {
+            "text": "Porque viola o princípio de responsabilidade única por definição",
+            "is_correct": false
+          }
+        ],
+        "explanation": "O Singleton cria dependência global implícita — qualquer código pode acessá-lo sem declarar a dependência. Isso quebra isolamento em testes e esconde acoplamentos. Injeção de dependência torna a dependência explícita e substituível.",
+        "hint": "Se você precisa mockar um Singleton num teste unitário, você já encontrou o problema. DI resolve isso passando a instância pelo construtor.",
+        "source": "https://refactoring.guru/pt-br/design-patterns/singleton"
+      },
+      {
+        "id": 38,
+        "category": "behavioral",
+        "pattern_name": "Command",
+        "difficulty": 3,
+        "question": "Como o padrão Command pode ser combinado com o Memento para implementar um sistema robusto de undo/redo?",
+        "options": [
+          {
+            "text": "O Command armazena o estado antes da execução como Memento; o undo restaura esse estado pelo Caretaker",
+            "is_correct": true
+          },
+          {
+            "text": "O Memento substitui o Command no histórico, eliminando a necessidade de armazenar comandos",
+            "is_correct": false
+          },
+          {
+            "text": "O Command delega ao Memento a responsabilidade de executar e reverter operações",
+            "is_correct": false
+          },
+          {
+            "text": "Não há combinação útil — os dois padrões resolvem o mesmo problema de formas incompatíveis",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Antes de executar, o Command tira um snapshot do estado relevante (Memento). O histórico de Commands armazena tanto a operação quanto o snapshot. O undo restaura o Memento; o redo reexecuta o Command.",
+        "hint": "Editores de código salvam o estado do buffer antes de cada operação destrutiva — se der errado, o snapshot garante a volta.",
+        "source": "https://refactoring.guru/pt-br/design-patterns/command"
+      },
+      {
+        "id": 39,
+        "category": "structural",
+        "pattern_name": "Flyweight",
+        "difficulty": 3,
+        "question": "Em TypeScript, como garantir que uma FlyweightFactory retorne sempre a mesma instância para o mesmo estado intrínseco, de forma type-safe?",
+        "options": [
+          {
+            "text": "Usando um Map<string, Flyweight> como cache interno, serializado o estado intrínseco como chave",
+            "is_correct": true
+          },
+          {
+            "text": "Usando um Singleton para cada tipo de Flyweight possível",
+            "is_correct": false
+          },
+          {
+            "text": "Usando WeakMap para evitar memory leaks nos Flyweights",
+            "is_correct": false
+          },
+          {
+            "text": "Não é possível garantir type-safety sem usar decorators experimentais do TypeScript",
+            "is_correct": false
+          }
+        ],
+        "explanation": "A FlyweightFactory mantém um Map<string, Flyweight> onde a chave é JSON.stringify(intrinsicState). Na criação, verifica o cache antes de instanciar. Tipagens genéricas garantem que a factory e os flyweights sejam type-safe.",
+        "hint": "const key = JSON.stringify(intrinsicState); if (!this.cache.has(key)) this.cache.set(key, new Flyweight(intrinsicState));",
+        "source": "https://refactoring.guru/pt-br/design-patterns/flyweight"
+      },
+      {
+        "id": 40,
+        "category": "behavioral",
+        "pattern_name": "Mediator",
+        "difficulty": 3,
+        "question": "O Mediator centraliza a comunicação, mas isso pode criar um 'God Object'. Como evitar que o Mediator viole o princípio de responsabilidade única?",
+        "options": [
+          {
+            "text": "Limitando o número de componentes que se comunicam via Mediator a no máximo cinco",
+            "is_correct": false
+          },
+          {
+            "text": "Dividindo o Mediator em múltiplos mediadores especializados por contexto ou subdomínio, cada um com responsabilidade coesa",
+            "is_correct": true
+          },
+          {
+            "text": "Usando herança para que cada subclasse do Mediator gerencie um tipo de interação",
+            "is_correct": false
+          },
+          {
+            "text": "Substituindo o Mediator por Observer quando o número de interações cresce",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Quando o Mediator cresce demais, o sinal é que ele está gerenciando múltiplos contextos. A solução é decompô-lo em mediadores menores e coesos — ex: um para UI, outro para regras de negócio — cada um responsável por um subconjunto das interações.",
+        "hint": "Em arquiteturas orientadas a eventos, você tem event buses especializados por domínio (OrderBus, InventoryBus) em vez de um único bus global.",
+        "source": "https://refactoring.guru/pt-br/design-patterns/mediator"
+      },
+      {
+        "id": 41,
+        "category": "creational",
+        "pattern_name": "Prototype",
+        "difficulty": 3,
+        "question": "Qual é a diferença entre shallow copy e deep copy no contexto do Prototype, e quando cada uma deve ser usada?",
+        "options": [
+          {
+            "text": "Shallow copy duplica todos os atributos incluindo objetos aninhados; deep copy duplica apenas os primitivos",
+            "is_correct": false
+          },
+          {
+            "text": "Shallow copy copia apenas as referências dos objetos aninhados (compartilhados); deep copy cria cópias independentes de toda a árvore de objetos",
+            "is_correct": true
+          },
+          {
+            "text": "A distinção não existe no padrão Prototype — toda clonagem é implicitamente deep",
+            "is_correct": false
+          },
+          {
+            "text": "Shallow copy é mais segura; deep copy pode causar referências circulares",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Na shallow copy, objetos aninhados são compartilhados entre o original e o clone — mudar um afeta o outro. Na deep copy, tudo é duplicado independentemente. Use shallow quando os objetos aninhados são imutáveis; deep quando o clone precisa ser completamente independente.",
+        "hint": "Em TS: Object.assign() ou spread {...obj} fazem shallow copy. Structuredclone() ou JSON.parse(JSON.stringify()) fazem deep copy (com limitações).",
+        "source": "https://refactoring.guru/pt-br/design-patterns/prototype"
+      },
+      {
+        "id": 42,
+        "category": "behavioral",
+        "pattern_name": "State",
+        "difficulty": 3,
+        "question": "Como o padrão State elimina condicionais complexos e qual é a implicação arquitetural dessa escolha em sistemas grandes?",
+        "options": [
+          {
+            "text": "State substitui if-else por polimorfismo: cada estado concreto implementa o comportamento para aquele estado, eliminando condicionais no contexto",
+            "is_correct": true
+          },
+          {
+            "text": "State usa um switch centralizado mais legível para gerenciar todos os estados possíveis",
+            "is_correct": false
+          },
+          {
+            "text": "State elimina condicionais movendo-os para o banco de dados como regras de transição",
+            "is_correct": false
+          },
+          {
+            "text": "State não elimina condicionais — apenas os organiza melhor dentro das classes de estado",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Sem State, cada método do contexto teria if/switch por estado. Com State, o contexto delega ao objeto de estado atual — cada classe de estado contém só o comportamento relevante para si. A implicação é que adicionar um estado novo é criar uma classe, sem tocar no contexto ou nos outros estados.",
+        "hint": "Em vez de if (state === 'locked') {...} else if (state === 'unlocked') {...}, o contexto chama this.state.handle() e cada State sabe o que fazer.",
+        "source": "https://refactoring.guru/pt-br/design-patterns/state"
+      },
+      {
+        "id": 43,
+        "category": "structural",
+        "pattern_name": "Decorator",
+        "difficulty": 3,
+        "question": "Em TypeScript, Decorators de classe (@Injectable, @Component) são o mesmo conceito que o padrão Decorator do GoF?",
+        "options": [
+          {
+            "text": "Sim — ambos adicionam comportamento a uma classe sem modificá-la diretamente",
+            "is_correct": false
+          },
+          {
+            "text": "Não — os decorators de TS são metadados/anotações processados em compilação ou runtime via reflection; o padrão GoF é uma composição de objetos em runtime via wrappers que implementam a mesma interface",
+            "is_correct": true
+          },
+          {
+            "text": "São equivalentes quando usados com a flag experimentalDecorators habilitada",
+            "is_correct": false
+          },
+          {
+            "text": "Os decorators TS implementam o padrão GoF internamente usando Proxy do JavaScript",
+            "is_correct": false
+          }
+        ],
+        "explanation": "O decorator TS (@) é açúcar sintático para metaprogramação — anota ou modifica a classe/método no nível de definição. O padrão GoF Decorator é composição em runtime: você envolve instâncias em wrappers que implementam a mesma interface. Mesma palavra, conceitos distintos.",
+        "hint": "Um @Log decorator em TS modifica a função em tempo de definição. Um LoggingDecorator GoF envolve um objeto existente com logging em tempo de execução.",
+        "source": "https://refactoring.guru/pt-br/design-patterns/decorator"
+      },
+      {
+        "id": 44,
+        "category": "behavioral",
+        "pattern_name": "Iterator",
+        "difficulty": 3,
+        "question": "Como os Generators do JavaScript/TypeScript se relacionam com o padrão Iterator e qual vantagem eles oferecem na implementação?",
+        "options": [
+          {
+            "text": "Generators são uma implementação alternativa do padrão Observer, não do Iterator",
+            "is_correct": false
+          },
+          {
+            "text": "Generators implementam nativamente o protocolo Iterator (Symbol.iterator + next()), permitindo lazy evaluation e código sequencial sem gerenciar estado manualmente",
+            "is_correct": true
+          },
+          {
+            "text": "Generators substituem completamente o padrão Iterator, tornando-o obsoleto em TypeScript",
+            "is_correct": false
+          },
+          {
+            "text": "Generators são úteis apenas para iteração assíncrona (async generators), não para o Iterator síncrono do GoF",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Um Generator function retorna um objeto que satisfaz o protocolo Iterator do JS (tem next() retornando {value, done}). A vantagem é lazy evaluation — os valores são produzidos sob demanda — e o código parece síncrono/sequencial sem precisar de uma classe com estado explícito.",
+        "hint": "function* range(start, end) { for(let i = start; i <= end; i++) yield i; } — isso é um Iterator completo sem nenhuma classe.",
+        "source": "https://refactoring.guru/pt-br/design-patterns/iterator"
+      },
+      {
+        "id": 45,
+        "category": "structural",
+        "pattern_name": "Proxy",
+        "difficulty": 3,
+        "question": "O Proxy nativo do JavaScript (new Proxy(target, handler)) implementa o padrão GoF Proxy? Quais são as diferenças e limitações?",
+        "options": [
+          {
+            "text": "Sim, são idênticos — o JS Proxy é uma implementação direta do padrão GoF",
+            "is_correct": false
+          },
+          {
+            "text": "O JS Proxy implementa o conceito mas vai além: intercepta operações fundamentais (get, set, apply, construct) em nível de linguagem, enquanto o GoF Proxy opera no nível de interface de objeto",
+            "is_correct": true
+          },
+          {
+            "text": "Não há relação — o JS Proxy é exclusivamente para metaprogramação e não serve para os casos de uso do GoF",
+            "is_correct": false
+          },
+          {
+            "text": "O JS Proxy só implementa o Proxy de proteção do GoF, não o virtual nem o remoto",
+            "is_correct": false
+          }
+        ],
+        "explanation": "O JS Proxy intercepta operações de baixo nível da linguagem (acesso a propriedades, chamadas de função, new). O GoF Proxy intercede no nível de interface de objeto. O JS Proxy é mais poderoso — pode interceptar coisas impossíveis no GoF — mas também mais complexo e com impacto em performance. Ambos compartilham a ideia de intermediário transparente.",
+        "hint": "O JS Proxy consegue interceptar obj.propriedadeQueNaoExiste — isso está além do que o GoF descreve.",
+        "source": "https://refactoring.guru/pt-br/design-patterns/proxy"
+      }
+    ]
+  }
+}
